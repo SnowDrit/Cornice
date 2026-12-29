@@ -16,7 +16,11 @@ enum NativeMenuBarArrangement {
         var indices: [String: Int] = [:]
         var result = SettingsView.Arrangement(visible: [], hidden: [])
         for record in records.sorted(by: { $0.frame.midX < $1.frame.midX }) {
-            guard record.ownerBundleID != Bundle.main.bundleIdentifier else { continue }
+            // Temporary system indicators never belong to a user-defined
+            // group, even when drawn between two narrow dividers.
+            guard record.ownerBundleID != Bundle.main.bundleIdentifier,
+                  record.identifier != "com.apple.menuextra.audiovideo",
+                  record.identifier != "menu-bar-overflow-indicator" else { continue }
             // Match the visibility plan while keeping its revealed geometry:
             // exited apps are absent, but Workspace may omit system hosts.
             guard runningBundleIDs.contains(record.ownerBundleID)

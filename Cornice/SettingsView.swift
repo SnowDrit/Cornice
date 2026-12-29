@@ -153,6 +153,16 @@ struct SettingsView: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
+            if #available(macOS 27, *) {
+                Section {
+                    Toggle(
+                        L.t("Reveal all icons when hovering over the clock"),
+                        isOn: $preferences.revealOnClockHover)
+                    Text(L.t("Moving the pointer away restores the previous groups. Off by default."))
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
             Section {
                 Toggle(
                     L.t("Keep a second divider, for icons you never want to see"),
@@ -186,7 +196,7 @@ struct SettingsView: View {
             }
             Section {
                 LabeledContent(L.t("Version")) {
-                    Text(UpdateChecker.currentVersion).monospacedDigit()
+                    Text(UpdateChecker.displayVersion).monospacedDigit()
                 }
                 HStack {
                     Button(L.t("Check for Updates")) { checkForUpdates() }
@@ -406,7 +416,7 @@ struct SettingsView: View {
                 if preferences.alwaysHiddenEnabled {
                     Section(L.t("Always hidden, left of the second divider")) {
                         if snapshot.alwaysHidden.isEmpty {
-                            Text(L.t("Nothing. Drag the second divider left of the icons you never want to see."))
+                            Text(L.t("⌘-drag the double divider to the right of the icons you want to keep hidden."))
                                 .foregroundStyle(.secondary)
                         }
                         ForEach(snapshot.alwaysHidden) { item in row(item) }
@@ -414,7 +424,7 @@ struct SettingsView: View {
                 }
                 Section(L.t("Hidden, left of the divider")) {
                     if snapshot.hidden.isEmpty {
-                        Text(L.t("Nothing. Drag the divider left of the icons you want out of the way."))
+                        Text(L.t("⌘-drag the single divider to the right of the icons you want to hide."))
                             .foregroundStyle(.secondary)
                     }
                     ForEach(snapshot.hidden) { item in row(item) }
@@ -432,13 +442,6 @@ struct SettingsView: View {
                 Button(L.t("Refresh")) { refreshArrangement() }
             }
             .padding(10)
-            if #available(macOS 27, *) {
-                Text(L.t("macOS 27 also hides AirDrop and user switching while either group is closed. Open both groups to bring them back."))
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .padding(.horizontal, 10)
-                    .padding(.bottom, 10)
-            }
         }
     }
 
@@ -450,10 +453,11 @@ struct SettingsView: View {
     }
 
     private func row(_ item: MenuBarItem) -> some View {
-        HStack {
-            Text(item.ownerName)
-            if let title = item.title {
-                Text(title).foregroundStyle(.secondary)
+        let label = item.displayLabel(inputSource: L.t("Input Source"))
+        return HStack {
+            Text(label.name)
+            if let detail = label.detail {
+                Text(detail).foregroundStyle(.secondary)
             }
             Spacer()
             Text(item.frame.map { "x \(Int($0.minX))" } ?? L.t("off-screen"))

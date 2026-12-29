@@ -15,16 +15,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private let enumerator: ItemEnumerator = AXItemEnumerator()
     private var pointerWatcher: Timer?
-    private var leftMenuBarAt: Date?
+    private var collapse: MenuBarAutoCollapse = .waitingForVisit
     private var startupHideTask: Task<Void, Never>?
     private var menuLanguage: Language?
     private let menuBarAccessNotice = MenuBarAccessNotice()
-
-    /// Whether the pointer has been in the menu bar since the icons were revealed.
-    ///
-    /// Without it, auto-collapse fires on a reveal the pointer was never near, which is
-    /// every reveal made with the keyboard shortcut.
-    private var visitedMenuBar = false
 
     /// Trackpad gestures. Constructed always, running only when the user has asked for it:
     /// an idle controller holds no event monitor and costs nothing.
@@ -34,7 +28,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     let hotKeys = HotKeyCenter()
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        log.info("Cornice launched, build \(Bundle.main.shortVersion, privacy: .public)")
+        log.info("Cornice launched, version \(UpdateChecker.displayVersion, privacy: .public)")
 
         let preferences = Preferences.shared
 
@@ -56,14 +50,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             log.error("previous run did not exit cleanly, coming up revealed")
         }
 
-        let separator = SeparatorController { [weak self] hiding in
+        let separator = SeparatorController { [weak self] hiding, fromButton in
+            // A user action during startup supersedes the saved intent.
+            self?.startupHideTask?.cancel()
+            self?.startupHideTask = nil
             Preferences.shared.wasHiding = hiding
             if !hiding {
-                self?.leftMenuBarAt = nil
-                self?.visitedMenuBar = false
+                let visited = fromButton || self?.separator?.isInMenuBar(NSEvent.mouseLocation) == true
+                self?.collapse = visited ? .visited : .waitingForVisit
             }
+            self?.updatePointerWatcher()
         }
         self.separator = separator
+        separator.onPointerTrackingChange = { [weak self] in self?.updatePointerWatcher() }
         separator.onAccessIssue = { [weak self] issue in
             self?.menuBarAccessNotice.show(issue)
         }
@@ -85,6 +84,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                     // notification is what tells the module it was turned on or off.
                     self.gestures.refresh()
                     self.hotKeys.refresh()
+                    self.updatePointerWatcher()
                 }
             }
 
@@ -96,11 +96,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             startupHideTask = Task { @MainActor in
                 do { try await Task.sleep(for: .milliseconds(600)) }
                 catch { return }
+                self.startupHideTask = nil
                 separator.setHiding(true)
             }
         }
 
-        startWatchingPointer()
+        updatePointerWatcher()
 
         // Only does anything if the user switched gestures on in an earlier run. It never
         // prompts: a module that finds its permission missing stays quiet and stays off,
@@ -161,6 +162,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // machine, not just Cornice.
         gestures.shutdown()
         startupHideTask?.cancel()
+        separator?.onPointerTrackingChange = nil
         pointerWatcher?.invalidate()
         separator?.shutdown()
 
@@ -168,16 +170,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         log.info("quitting cleanly")
     }
 
-    /// Puts the icons away again once the pointer has left the menu bar.
-    ///
-    /// Polled rather than observed. A global event monitor would do it, but that is
-    /// precisely the mechanism Apple has told developers not to rely on for status items
-    /// - and this is the daily path, the half of Cornice that is meant to keep working.
-    /// Five samples a second costs nothing and depends on nothing.
-    private func startWatchingPointer() {
-        pointerWatcher = Timer.scheduledTimer(withTimeInterval: 0.2, repeats: true) { [weak self] _ in
-            Task { @MainActor [weak self] in self?.checkPointer() }
+    /// Auto-collapse and clock hover need pointer samples only while enabled
+    /// and actionable. A deferred change can request the same short-lived
+    /// timer, including when both features are off.
+    private func updatePointerWatcher() {
+        guard let separator else { return }
+        let autoCollapse = !separator.isHiding && Preferences.shared.autoCollapse
+        if !autoCollapse { collapse = .waitingForVisit }
+        guard autoCollapse || separator.needsPointerTracking else {
+            pointerWatcher?.invalidate()
+            pointerWatcher = nil
+            return
         }
+        guard pointerWatcher == nil else { return }
+        pointerWatcher = Timer.scheduledTimer(withTimeInterval: 0.2, repeats: true) { [weak self] _ in
+            MainActor.assumeIsolated { self?.checkPointer() }
+        }
+        pointerWatcher?.tolerance = 0.025
     }
 
     private func checkPointer() {
@@ -186,43 +195,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         guard preferences.autoCollapse,
               let separator, !separator.isHiding, !separator.isRearranging
         else {
-            leftMenuBarAt = nil
-            visitedMenuBar = false
+            collapse = .waitingForVisit
             return
         }
 
-        let pointer = NSEvent.mouseLocation
-        // The key window's screen need not contain the pointer. Limit each display
-        // to its own top strip, including the taller bar around a camera cutout.
-        let inMenuBar = NSScreen.screens.contains { screen in
-            MenuBarPointerRegion.contains(
-                point: pointer, screenFrame: screen.frame,
-                menuBarHeight: max(NSStatusBar.system.thickness, screen.safeAreaInsets.top))
-        }
-
-        if inMenuBar {
-            visitedMenuBar = true
-            leftMenuBarAt = nil
-            return
-        }
-
-        // Auto-collapse is a *leaving* gesture, so there has to have been an arriving one.
-        // Revealing by keyboard shortcut leaves the pointer wherever it already was, and
-        // without this the icons appear and vanish again a third of a second later, which
-        // makes the shortcut useless to anyone who has this switched on. Clicking the
-        // chevron sets this on the same tick, because the click happened in the menu bar.
-        guard visitedMenuBar else {
-            leftMenuBarAt = nil
-            return
-        }
-
-        guard let since = leftMenuBarAt else {
-            leftMenuBarAt = Date()
-            return
-        }
-        if Date().timeIntervalSince(since) >= preferences.autoCollapseDelay {
-            leftMenuBarAt = nil
-            visitedMenuBar = false
+        if collapse.shouldCollapse(inMenuBar: separator.isInMenuBar(NSEvent.mouseLocation),
+                                   delay: preferences.autoCollapseDelay,
+                                   interactionActive: separator.isMenuBarInteractionActive) {
             separator.setHiding(true)
         }
     }
@@ -249,6 +228,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             .target = self
         separator?.contextMenu = menu
         menuLanguage = Preferences.shared.language
+
+        // An accessory app has no visible menu bar. AppKit still needs a
+        // main menu to dispatch the window shortcuts while Settings is key.
+        let commands = NSMenu(title: "Cornice")
+        commands.addItem(withTitle: L.t("Settings…"), action: #selector(openSettings), keyEquivalent: ",")
+            .target = self
+        commands.addItem(withTitle: "Close", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
+        commands.addItem(withTitle: "Minimize", action: #selector(NSWindow.performMiniaturize(_:)), keyEquivalent: "m")
+        commands.addItem(withTitle: L.t("Quit Cornice"), action: #selector(quit), keyEquivalent: "q")
+            .target = self
+        let main = NSMenu()
+        main.addItem(withTitle: "Cornice", action: nil, keyEquivalent: "").submenu = commands
+        NSApp.mainMenu = main
     }
 
     @objc private func openReleasePage() {
@@ -304,15 +296,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // swallowed its toggle. Reveal both zones without changing their arrangement.
         startupHideTask?.cancel()
         startupHideTask = nil
-        leftMenuBarAt = nil
-        visitedMenuBar = false
+        collapse = .waitingForVisit
         separator?.revealAll()
+        // Opening the app from Finder or Spotlight must provide a usable
+        // settings/quit window even when the status control cannot be reached.
+        openSettings()
         return false
-    }
-}
-
-private extension Bundle {
-    var shortVersion: String {
-        object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?"
     }
 }

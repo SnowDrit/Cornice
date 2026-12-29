@@ -19,7 +19,7 @@ The menu bar is the cornice of your screen.
 
 ## What it does
 
-You place a divider in the menu bar. Click the chevron to hide the group to its left,
+You place a divider in the menu bar. Click the Cornice button to hide the group to its left,
 and click again to reveal it. macOS 27 has some [compatibility limits](#macos-27).
 
 ```
@@ -36,7 +36,7 @@ revealed. It is off until you ask for it.
 - Keyboard shortcuts of your choosing, for hiding, for the always hidden zone, and for
   auto-hide
 - Open at login
-- Adjustable divider thickness and height, five chevron styles
+- Adjustable divider thickness and height, five toggle styles
 - [Sixteen interface languages](#languages), switched without restarting
 
 ![Cornice settings, Behaviour tab](docs/settings-behaviour.png)
@@ -54,20 +54,49 @@ or a permission prompt. Keyboard shortcuts need no additional permission.
 
 Reveal the groups before rearranging their icons, then ⌘-drag the dividers into place.
 Command alone does not open a group. After you release the mouse button, Cornice reads
-the new positions and restores the requested visibility. Hidden dividers collapse to
-avoid leaving empty spaces. Your divider positions and toggle position are preserved.
+the new positions and restores the requested visibility. A regular click shows the
+icons between the dividers. An ⌥-click shows both groups.
 
-If one application has icons in several groups, its icons stay visible whenever any
-of them belongs to a visible group. The system service also hides certain Apple icons,
-including AirDrop and fast user switching, even when they are to the right of the
-main divider. To show those icons, reveal both zones, or open Cornice again from Finder.
+Cornice 1.0.2 uses the existing dividers to place icons in macOS
+overflow. Each divider can occupy up to half the display width. Cornice measures
+the active application's menu and makes room for the system privacy indicator
+wherever it appears. The indicator stays visible while in use.
 
-Icons temporarily reappear while the pointer is over the clock so Notification Center
-can open. If hiding stops working or the toggle disappears, opening Cornice again from
-Finder reveals both zones without changing your divider positions.
+The Cornice button stays 28 points wide and uses the standard system symbol
+size. With two groups, Cornice adds four points on each side of the button
+to keep hidden icons from reappearing beside short menus.
 
-Some bugs may remain. Please [report unexpected behavior in Issues](https://github.com/SnowDrit/Cornice/issues),
-including your macOS version and the steps to reproduce it.
+When you switch apps or Spaces, Cornice keeps the main divider in place.
+As soon as macOS changes the menu bar owner, Cornice uses recent menu widths
+to adjust the second divider. During rapid switches between familiar menus
+it waits for the last switch to settle before checking the result again.
+If macOS reports only system controls at launch, Cornice retries the measurement
+once before hiding the groups. With both groups closed and clock hover off,
+normal idle operation requires no pointer polling.
+
+With auto-hide enabled, a click on the Cornice button counts as a visit
+to the menu bar. A keyboard shortcut used away from the bar waits for you
+to reach it. Returning to the bar or opening a menu resets the countdown.
+
+This path currently supports a single primary display without a notch and with
+a left-to-right menu bar. The result depends on the available space. In some
+layouts macOS may still show its own overflow button (`«`), particularly with a
+short application menu or only one divider. During a transition, a hidden
+full-screen menu bar can briefly retain the previous layout. If Cornice cannot
+verify the layout, it reveals the icons and shows a message when you hover
+over its button.
+
+The optional **Reveal all icons when hovering over the clock** setting temporarily
+shows both groups. It is off by default. With it off, Cornice leaves clock input
+untouched. Moving away from the clock restores the previous groups when the
+option is enabled. Cornice does not draw a mask or replay clock clicks.
+
+If hiding stops working or the toggle disappears, opening Cornice again from Finder
+reveals both zones and opens Settings without changing your divider positions.
+
+Please [report unexpected behavior in Issues](https://github.com/SnowDrit/Cornice/issues).
+Include your macOS version, Mac model, display setup and the steps to reproduce it.
+No personal information is needed.
 
 ## The always hidden zone
 
@@ -126,7 +155,7 @@ the same two sliders.
 
 ## Installing
 
-Open `Cornice.dmg` from the [latest release](https://github.com/SnowDrit/Cornice/releases)
+Open `Cornice.dmg` from the [latest release](https://github.com/SnowDrit/Cornice/releases/latest)
 and drag the app onto the Applications shortcut.
 
 Release builds are ad-hoc signed and not notarised. If macOS blocks the first launch,
@@ -178,8 +207,9 @@ it must preserve trust in the application. It finds the release and hands you th
 ## Why
 
 Cornice keeps the configuration positional: you arrange icons and dividers yourself.
-macOS 26 uses the system's overflow layout without permissions. macOS 27 needs
-Accessibility and a private system service, with the limitations described above.
+macOS 26 uses the system's overflow layout without permissions. macOS 27 uses
+Accessibility to measure menu geometry and the native overflow layout, with the
+limitations described above.
 Neither path moves your dividers or rearranges other applications' icons.
 
 ## Languages
@@ -293,6 +323,11 @@ open Cornice.xcodeproj
 Set your own signing team in the target settings. The app must not be sandboxed: Xcode's
 template enables the sandbox, and a sandboxed build sees only its own status item while
 reporting no error at all.
+
+Run `bash Tests/run.sh` to check menu geometry, permission handling, and pointer
+and menu interaction rules. These tests run without creating any status items
+or changing your preferences. For a local build with a newer SDK, verify the
+bundle with `python3 scripts/verify-release.py /path/to/Cornice.app --sdk "$(xcrun --show-sdk-version)"`.
 
 ## License
 

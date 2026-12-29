@@ -70,6 +70,7 @@ final class MenuBarVisibilityAssertion {
     private var pending: Request?
 
     var isAvailable: Bool { Self.runtime != nil }
+    var isActive: Bool { active != nil }
 
     /// A later apply or release cancels the earlier pending request without
     /// delivering its completion. Every delivered completion runs at most once.

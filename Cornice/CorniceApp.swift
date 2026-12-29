@@ -3,22 +3,17 @@
 //  Cornice
 //
 
-import SwiftUI
+import AppKit
 
+/// The status items live in AppDelegate. Load the SwiftUI settings hierarchy
+/// only when a user opens the single window owned by SettingsWindowController.
 @main
-struct CorniceApp: App {
-    @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
-
-    var body: some Scene {
-        // Cornice is a menu bar agent: it has no main window and no Dock icon
-        // (see INFOPLIST_KEY_LSUIElement in the build settings). The settings window is
-        // the only window it ever shows, and only when asked.
-        Settings {
-            SettingsView(
-                arrangement: appDelegate.currentArrangement,
-                foundAtLaunch: { appDelegate.availableUpdate },
-                gestures: appDelegate.gestures,
-                hotKeys: appDelegate.hotKeys)
-        }
+@MainActor
+enum CorniceApp {
+    static func main() {
+        let application = NSApplication.shared
+        let delegate = AppDelegate()
+        application.delegate = delegate
+        withExtendedLifetime(delegate) { application.run() }
     }
 }

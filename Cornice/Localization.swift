@@ -78,8 +78,6 @@ enum L {
                 "Скрытие значков недоступно",
             "macOS is not providing the menu bar controls Cornice needs. Icons will stay visible. Try reopening Cornice. If the problem continues, report it in Issues.":
                 "macOS не предоставляет Cornice нужные средства управления строкой меню. Значки останутся видимыми. Попробуйте заново открыть Cornice. Если проблема повторится, сообщите о ней в Issues.",
-            "macOS 27 also hides AirDrop and user switching while either group is closed. Open both groups to bring them back.":
-                "macOS 27 также скрывает AirDrop и переключение пользователя, пока закрыта хотя бы одна зона. Раскройте обе зоны, чтобы вернуть их.",
             "On macOS 27, allow Accessibility in Cornice settings to hide icons.":
                 "Для скрытия значков на macOS 27 разрешите Cornice доступ в разделе «Универсальный доступ» системных настроек.",
             "Behaviour": "Поведение",
@@ -93,6 +91,12 @@ enum L {
             "After": "Через",
             "A short wait, so brushing past the top of the screen does not put them away.":
                 "Небольшая пауза, чтобы случайное движение вдоль верха экрана ничего не прятало.",
+            "Reveal all icons when hovering over the clock":
+                "Показывать все значки при наведении на часы",
+            "Moving the pointer away restores the previous groups. Off by default.":
+                "Когда вы отведёте курсор от часов, значки вернутся в прежнее состояние. По умолчанию выключено.",
+            "Icons could not be hidden in the current menu bar layout.":
+                "При текущем расположении значков в строке меню скрыть их не удалось.",
             "Open at login": "Запускать при входе",
             "Divider": "Разделитель",
             "Thickness": "Толщина",
@@ -106,23 +110,24 @@ enum L {
             "Triangle": "Треугольник",
             "Sidebar": "Боковая панель",
             "Language": "Язык",
+            "Input Source": "Источник ввода",
             "Hidden, left of the divider": "Скрытые, левее разделителя",
             "Keep a second divider, for icons you never want to see":
-                "Второй разделитель, для значков, которые видеть не нужно",
+                "Всегда скрывать значки за вторым разделителем",
             "It costs one more slot in the menu bar. ⌘-drag it left of the first divider: whatever ends up behind it stays hidden even while the rest are revealed.":
-                "Занимает ещё одно место в строке меню. ⌘-перетащите его левее первого разделителя: всё, что окажется за ним, останется скрытым, даже когда остальное показано.",
+                "Удерживая ⌘, переместите двойной разделитель левее одинарного. Значки слева от двойной черты останутся скрытыми при обычном клике.",
             "⌥-click the toggle button to open it, or bind a shortcut below.":
-                "⌥-клик по кнопке-переключателю открывает зону, или назначьте сочетание ниже.",
+                "Чтобы открыть эту группу, нажмите кнопку Cornice с зажатой ⌥ или назначьте сочетание ниже.",
             "Open or close the always hidden zone": "Открыть или закрыть всегда скрытую зону",
             "Always hidden, left of the second divider":
                 "Всегда скрытые, левее второго разделителя",
-            "Nothing. Drag the second divider left of the icons you never want to see.":
-                "Пусто. Перетащите второй разделитель левее значков, которые видеть не нужно.",
+            "⌘-drag the double divider to the right of the icons you want to keep hidden.":
+                "Удерживая ⌘, перетащите двойной разделитель правее значков, которые хотите всегда скрывать.",
             "Visible, right of the divider": "Видимые, правее разделителя",
-            "Nothing. Drag the divider left of the icons you want out of the way.":
-                "Пусто. Перетащите разделитель левее значков, которые хотите убрать.",
+            "⌘-drag the single divider to the right of the icons you want to hide.":
+                "Удерживая ⌘, перетащите одинарный разделитель правее значков, которые хотите скрывать.",
             "⌘-drag the divider to change what is hidden.":
-                "⌘-перетаскиванием разделителя меняется состав скрытого.",
+                "Удерживайте ⌘ и перетащите разделитель, чтобы изменить группу.",
             "Refresh": "Обновить",
             "Settings…": "Настройки…",
             "Quit Cornice": "Завершить Cornice",
@@ -152,7 +157,7 @@ enum L {
             "Hide or reveal the icons": "Скрыть или показать значки",
             "Turn automatic hiding on or off": "Включить или выключить автоскрытие",
             "Nothing is bound until you bind it. They work from any application.":
-                "Пока вы ничего не назначили, ничего и не работает. Действуют из любого приложения.",
+                "Назначенные сочетания работают во всех приложениях.",
             "Click, then press the combination you want.":
                 "Нажмите, потом нажмите нужное сочетание.",
             "Remove this shortcut": "Убрать это сочетание",
@@ -197,6 +202,12 @@ enum L {
             "After": "Через",
             "A short wait, so brushing past the top of the screen does not put them away.":
                 "Невелика пауза, щоб випадковий рух уздовж верху екрана нічого не ховав.",
+            "Reveal all icons when hovering over the clock":
+                "Показувати всі значки при наведенні на годинник",
+            "Moving the pointer away restores the previous groups. Off by default.":
+                "Коли ви відведете вказівник від годинника, відновиться попередня видимість значків. Типово вимкнено.",
+            "Icons could not be hidden in the current menu bar layout.":
+                "За поточного розташування значків у смузі меню їх не вдалося приховати.",
             "Open at login": "Запускати під час входу",
             "Divider": "Роздільник",
             "Thickness": "Товщина",
@@ -210,6 +221,7 @@ enum L {
             "Triangle": "Трикутник",
             "Sidebar": "Бічна панель",
             "Language": "Мова",
+            "Input Source": "Джерело вводу",
             "Hidden, left of the divider": "Приховані, ліворуч від роздільника",
             "Keep a second divider, for icons you never want to see":
                 "Другий роздільник, для значків, які бачити не потрібно",
@@ -221,11 +233,11 @@ enum L {
                 "Відкрити або закрити завжди приховану зону",
             "Always hidden, left of the second divider":
                 "Завжди приховані, ліворуч від другого роздільника",
-            "Nothing. Drag the second divider left of the icons you never want to see.":
-                "Порожньо. Перетягніть другий роздільник ліворуч від значків, які бачити не потрібно.",
+            "⌘-drag the double divider to the right of the icons you want to keep hidden.":
+                "Утримуючи ⌘, перетягніть подвійний роздільник праворуч від значків, які слід завжди приховувати.",
             "Visible, right of the divider": "Видимі, праворуч від роздільника",
-            "Nothing. Drag the divider left of the icons you want out of the way.":
-                "Порожньо. Перетягніть роздільник ліворуч від значків, які хочете прибрати.",
+            "⌘-drag the single divider to the right of the icons you want to hide.":
+                "Утримуючи ⌘, перетягніть одинарний роздільник праворуч від значків, які слід приховувати.",
             "⌘-drag the divider to change what is hidden.":
                 "⌘-перетягуванням роздільника змінюється склад прихованого.",
             "Refresh": "Оновити",
@@ -302,6 +314,12 @@ enum L {
             "After": "Nach",
             "A short wait, so brushing past the top of the screen does not put them away.":
                 "Eine kurze Pause, damit ein Streifen über den oberen Bildschirmrand nichts wegräumt.",
+            "Reveal all icons when hovering over the clock":
+                "Alle Symbole beim Zeigen auf die Uhr einblenden",
+            "Moving the pointer away restores the previous groups. Off by default.":
+                "Wenn du den Zeiger von der Uhr wegbewegst, gilt wieder die bisherige Ansicht. Standardmäßig aus.",
+            "Icons could not be hidden in the current menu bar layout.":
+                "Bei der aktuellen Anordnung der Menüleiste konnten die Symbole nicht ausgeblendet werden.",
             "Open at login": "Bei der Anmeldung öffnen",
             "Divider": "Trenner",
             "Thickness": "Stärke",
@@ -315,6 +333,7 @@ enum L {
             "Triangle": "Dreieck",
             "Sidebar": "Seitenleiste",
             "Language": "Sprache",
+            "Input Source": "Eingabequelle",
             "Hidden, left of the divider": "Ausgeblendet, links vom Trenner",
             "Keep a second divider, for icons you never want to see":
                 "Ein zweiter Trenner, für Symbole, die nie zu sehen sein sollen",
@@ -326,11 +345,11 @@ enum L {
                 "Den immer verborgenen Bereich öffnen oder schließen",
             "Always hidden, left of the second divider":
                 "Immer verborgen, links vom zweiten Trenner",
-            "Nothing. Drag the second divider left of the icons you never want to see.":
-                "Nichts. Den zweiten Trenner links neben die Symbole ziehen, die nie zu sehen sein sollen.",
+            "⌘-drag the double divider to the right of the icons you want to keep hidden.":
+                "Ziehe die doppelte Trennlinie mit ⌘ rechts neben die Symbole, die immer ausgeblendet bleiben sollen.",
             "Visible, right of the divider": "Sichtbar, rechts vom Trenner",
-            "Nothing. Drag the divider left of the icons you want out of the way.":
-                "Nichts. Ziehen Sie den Trenner links neben die Symbole, die verschwinden sollen.",
+            "⌘-drag the single divider to the right of the icons you want to hide.":
+                "Ziehe die einfache Trennlinie mit ⌘ rechts neben die Symbole, die du ausblenden möchtest.",
             "⌘-drag the divider to change what is hidden.":
                 "Mit ⌘ den Trenner ziehen, um zu ändern, was ausgeblendet wird.",
             "Refresh": "Aktualisieren",
@@ -407,6 +426,12 @@ enum L {
             "After": "Après",
             "A short wait, so brushing past the top of the screen does not put them away.":
                 "Une courte pause, pour qu'un passage près du haut de l'écran ne range rien.",
+            "Reveal all icons when hovering over the clock":
+                "Afficher toutes les icônes au survol de l’horloge",
+            "Moving the pointer away restores the previous groups. Off by default.":
+                "Éloignez le pointeur de l’horloge pour rétablir l’affichage précédent. Désactivé par défaut.",
+            "Icons could not be hidden in the current menu bar layout.":
+                "La disposition actuelle de la barre des menus ne permet pas de masquer les icônes.",
             "Open at login": "Ouvrir à l'ouverture de session",
             "Divider": "Séparateur",
             "Thickness": "Épaisseur",
@@ -420,6 +445,7 @@ enum L {
             "Triangle": "Triangle",
             "Sidebar": "Barre latérale",
             "Language": "Langue",
+            "Input Source": "Source de saisie",
             "Hidden, left of the divider": "Masqués: à gauche du séparateur",
             "Keep a second divider, for icons you never want to see":
                 "Un second séparateur, pour les icônes que vous ne voulez jamais voir",
@@ -430,11 +456,11 @@ enum L {
             "Open or close the always hidden zone": "Ouvrir ou fermer la zone toujours masquée",
             "Always hidden, left of the second divider":
                 "Toujours masqués: à gauche du second séparateur",
-            "Nothing. Drag the second divider left of the icons you never want to see.":
-                "Rien. Faites glisser le second séparateur à gauche des icônes que vous ne voulez jamais voir.",
+            "⌘-drag the double divider to the right of the icons you want to keep hidden.":
+                "Maintenez ⌘ et faites glisser le double séparateur à droite des icônes à garder masquées.",
             "Visible, right of the divider": "Visibles: à droite du séparateur",
-            "Nothing. Drag the divider left of the icons you want out of the way.":
-                "Rien. Faites glisser le séparateur à gauche des icônes à écarter.",
+            "⌘-drag the single divider to the right of the icons you want to hide.":
+                "Maintenez ⌘ et faites glisser le séparateur simple à droite des icônes à masquer.",
             "⌘-drag the divider to change what is hidden.":
                 "Faites glisser le séparateur avec ⌘ pour changer ce qui est masqué.",
             "Refresh": "Actualiser",
@@ -512,6 +538,12 @@ enum L {
             "After": "Después de",
             "A short wait, so brushing past the top of the screen does not put them away.":
                 "Una breve pausa, para que rozar el borde superior no lo oculte todo.",
+            "Reveal all icons when hovering over the clock":
+                "Mostrar todos los iconos al pasar el puntero sobre el reloj",
+            "Moving the pointer away restores the previous groups. Off by default.":
+                "Al apartar el puntero del reloj se restaura la vista anterior. Desactivado de forma predeterminada.",
+            "Icons could not be hidden in the current menu bar layout.":
+                "No se han podido ocultar los iconos con la disposición actual de la barra de menús.",
             "Open at login": "Abrir al iniciar sesión",
             "Divider": "Separador",
             "Thickness": "Grosor",
@@ -525,6 +557,7 @@ enum L {
             "Triangle": "Triángulo",
             "Sidebar": "Barra lateral",
             "Language": "Idioma",
+            "Input Source": "Fuente de entrada",
             "Hidden, left of the divider": "Ocultos, a la izquierda del separador",
             "Keep a second divider, for icons you never want to see":
                 "Un segundo separador, para los iconos que nunca quiere ver",
@@ -535,11 +568,11 @@ enum L {
             "Open or close the always hidden zone": "Abrir o cerrar la zona siempre oculta",
             "Always hidden, left of the second divider":
                 "Siempre ocultos, a la izquierda del segundo separador",
-            "Nothing. Drag the second divider left of the icons you never want to see.":
-                "Nada. Arrastre el segundo separador a la izquierda de los iconos que nunca quiere ver.",
+            "⌘-drag the double divider to the right of the icons you want to keep hidden.":
+                "Mantén pulsada ⌘ y arrastra el separador doble a la derecha de los iconos que quieras mantener ocultos.",
             "Visible, right of the divider": "Visibles, a la derecha del separador",
-            "Nothing. Drag the divider left of the icons you want out of the way.":
-                "Nada. Arrastre el separador a la izquierda de los iconos que quiera apartar.",
+            "⌘-drag the single divider to the right of the icons you want to hide.":
+                "Mantén pulsada ⌘ y arrastra el separador simple a la derecha de los iconos que quieras ocultar.",
             "⌘-drag the divider to change what is hidden.":
                 "Arrastre el separador con ⌘ para cambiar lo que se oculta.",
             "Refresh": "Actualizar",
@@ -616,6 +649,12 @@ enum L {
             "After": "Após",
             "A short wait, so brushing past the top of the screen does not put them away.":
                 "Uma pausa curta, para que roçar o topo do ecrã não arrume nada.",
+            "Reveal all icons when hovering over the clock":
+                "Mostrar todos os ícones ao passar o cursor sobre o relógio",
+            "Moving the pointer away restores the previous groups. Off by default.":
+                "Ao afastar o cursor do relógio, a visualização anterior é restaurada. Desativado por padrão.",
+            "Icons could not be hidden in the current menu bar layout.":
+                "Não foi possível ocultar os ícones com a disposição atual da barra de menus.",
             "Open at login": "Abrir ao iniciar sessão",
             "Divider": "Divisor",
             "Thickness": "Espessura",
@@ -629,6 +668,7 @@ enum L {
             "Triangle": "Triângulo",
             "Sidebar": "Barra lateral",
             "Language": "Idioma",
+            "Input Source": "Fonte de entrada",
             "Hidden, left of the divider": "Ocultos: à esquerda do divisor",
             "Keep a second divider, for icons you never want to see":
                 "Um segundo divisor, para os ícones que nunca quer ver",
@@ -639,11 +679,11 @@ enum L {
             "Open or close the always hidden zone": "Abrir ou fechar a zona sempre oculta",
             "Always hidden, left of the second divider":
                 "Sempre ocultos: à esquerda do segundo divisor",
-            "Nothing. Drag the second divider left of the icons you never want to see.":
-                "Nada. Arraste o segundo divisor para a esquerda dos ícones que nunca quer ver.",
+            "⌘-drag the double divider to the right of the icons you want to keep hidden.":
+                "Segure ⌘ e arraste o separador duplo para a direita dos ícones que deseja manter ocultos.",
             "Visible, right of the divider": "Visíveis: à direita do divisor",
-            "Nothing. Drag the divider left of the icons you want out of the way.":
-                "Nada. Arraste o divisor para a esquerda dos ícones que quer afastar.",
+            "⌘-drag the single divider to the right of the icons you want to hide.":
+                "Segure ⌘ e arraste o separador simples para a direita dos ícones que deseja ocultar.",
             "⌘-drag the divider to change what is hidden.":
                 "Arraste o divisor com ⌘ para mudar o que fica oculto.",
             "Refresh": "Atualizar",
@@ -720,6 +760,12 @@ enum L {
             "After": "Dopo",
             "A short wait, so brushing past the top of the screen does not put them away.":
                 "Una breve pausa, così sfiorare il bordo alto dello schermo non nasconde nulla.",
+            "Reveal all icons when hovering over the clock":
+                "Mostra tutte le icone al passaggio del puntatore sull’orologio",
+            "Moving the pointer away restores the previous groups. Off by default.":
+                "Quando allontani il puntatore dall’orologio, viene ripristinata la vista precedente. Disattivato di default.",
+            "Icons could not be hidden in the current menu bar layout.":
+                "Non è stato possibile nascondere le icone con la disposizione attuale della barra dei menu.",
             "Open at login": "Apri all'accesso",
             "Divider": "Divisore",
             "Thickness": "Spessore",
@@ -733,6 +779,7 @@ enum L {
             "Triangle": "Triangolo",
             "Sidebar": "Barra laterale",
             "Language": "Lingua",
+            "Input Source": "Sorgente di input",
             "Hidden, left of the divider": "Nascosti, a sinistra del divisore",
             "Keep a second divider, for icons you never want to see":
                 "Un secondo divisore, per le icone che non vuoi mai vedere",
@@ -743,11 +790,11 @@ enum L {
             "Open or close the always hidden zone": "Aprire o chiudere la zona sempre nascosta",
             "Always hidden, left of the second divider":
                 "Sempre nascosti, a sinistra del secondo divisore",
-            "Nothing. Drag the second divider left of the icons you never want to see.":
-                "Niente. Trascina il secondo divisore a sinistra delle icone che non vuoi mai vedere.",
+            "⌘-drag the double divider to the right of the icons you want to keep hidden.":
+                "Tieni premuto ⌘ e trascina il separatore doppio a destra delle icone da tenere sempre nascoste.",
             "Visible, right of the divider": "Visibili, a destra del divisore",
-            "Nothing. Drag the divider left of the icons you want out of the way.":
-                "Niente. Trascina il divisore a sinistra delle icone da togliere di mezzo.",
+            "⌘-drag the single divider to the right of the icons you want to hide.":
+                "Tieni premuto ⌘ e trascina il separatore singolo a destra delle icone da nascondere.",
             "⌘-drag the divider to change what is hidden.":
                 "Trascina il divisore con ⌘ per cambiare ciò che viene nascosto.",
             "Refresh": "Aggiorna",
@@ -825,6 +872,12 @@ enum L {
             "After": "Na",
             "A short wait, so brushing past the top of the screen does not put them away.":
                 "Een korte pauze, zodat langs de bovenrand strijken niets opbergt.",
+            "Reveal all icons when hovering over the clock":
+                "Alle symbolen tonen wanneer de aanwijzer op de klok staat",
+            "Moving the pointer away restores the previous groups. Off by default.":
+                "Als je de aanwijzer van de klok af beweegt, keert de vorige weergave terug. Standaard uit.",
+            "Icons could not be hidden in the current menu bar layout.":
+                "Met de huidige indeling van de menubalk konden de symbolen niet worden verborgen.",
             "Open at login": "Openen bij inloggen",
             "Divider": "Scheiding",
             "Thickness": "Dikte",
@@ -838,6 +891,7 @@ enum L {
             "Triangle": "Driehoek",
             "Sidebar": "Navigatiekolom",
             "Language": "Taal",
+            "Input Source": "Invoerbron",
             "Hidden, left of the divider": "Verborgen, links van de scheiding",
             "Keep a second divider, for icons you never want to see":
                 "Een tweede scheiding, voor pictogrammen die je nooit wilt zien",
@@ -849,11 +903,11 @@ enum L {
                 "De altijd verborgen zone openen of sluiten",
             "Always hidden, left of the second divider":
                 "Altijd verborgen, links van de tweede scheiding",
-            "Nothing. Drag the second divider left of the icons you never want to see.":
-                "Niets. Sleep de tweede scheiding links van de pictogrammen die je nooit wilt zien.",
+            "⌘-drag the double divider to the right of the icons you want to keep hidden.":
+                "Houd ⌘ ingedrukt en sleep de dubbele scheidingslijn rechts van de symbolen die altijd verborgen moeten blijven.",
             "Visible, right of the divider": "Zichtbaar, rechts van de scheiding",
-            "Nothing. Drag the divider left of the icons you want out of the way.":
-                "Niets. Sleep de scheiding links van de symbolen die u weg wilt hebben.",
+            "⌘-drag the single divider to the right of the icons you want to hide.":
+                "Houd ⌘ ingedrukt en sleep de enkele scheidingslijn rechts van de symbolen die je wilt verbergen.",
             "⌘-drag the divider to change what is hidden.":
                 "Sleep de scheiding met ⌘ om te wijzigen wat verborgen wordt.",
             "Refresh": "Ververs",
@@ -931,6 +985,12 @@ enum L {
             "After": "Po",
             "A short wait, so brushing past the top of the screen does not put them away.":
                 "Krótka pauza, żeby muśnięcie górnej krawędzi ekranu niczego nie chowało.",
+            "Reveal all icons when hovering over the clock":
+                "Pokazuj wszystkie ikony po najechaniu na zegar",
+            "Moving the pointer away restores the previous groups. Off by default.":
+                "Odsunięcie wskaźnika od zegara przywraca poprzedni widok. Domyślnie wyłączone.",
+            "Icons could not be hidden in the current menu bar layout.":
+                "Nie udało się ukryć ikon przy obecnym układzie paska menu.",
             "Open at login": "Otwieraj przy logowaniu",
             "Divider": "Separator",
             "Thickness": "Grubość",
@@ -944,6 +1004,7 @@ enum L {
             "Triangle": "Trójkąt",
             "Sidebar": "Panel boczny",
             "Language": "Język",
+            "Input Source": "Źródło wprowadzania",
             "Hidden, left of the divider": "Ukryte, na lewo od separatora",
             "Keep a second divider, for icons you never want to see":
                 "Drugi separator, dla ikon, których nigdy nie chcesz widzieć",
@@ -954,11 +1015,11 @@ enum L {
             "Open or close the always hidden zone": "Otwórz lub zamknij zawsze ukrytą strefę",
             "Always hidden, left of the second divider":
                 "Zawsze ukryte, na lewo od drugiego separatora",
-            "Nothing. Drag the second divider left of the icons you never want to see.":
-                "Nic. Przeciągnij drugi separator na lewo od ikon, których nigdy nie chcesz widzieć.",
+            "⌘-drag the double divider to the right of the icons you want to keep hidden.":
+                "Przytrzymaj ⌘ i przeciągnij podwójny separator na prawo od ikon, które mają pozostać ukryte.",
             "Visible, right of the divider": "Widoczne, na prawo od separatora",
-            "Nothing. Drag the divider left of the icons you want out of the way.":
-                "Pusto. Przeciągnij separator na lewo od ikon, które chcesz schować.",
+            "⌘-drag the single divider to the right of the icons you want to hide.":
+                "Przytrzymaj ⌘ i przeciągnij pojedynczy separator na prawo od ikon, które chcesz ukryć.",
             "⌘-drag the divider to change what is hidden.":
                 "Przeciągnij separator z ⌘, aby zmienić, co jest ukrywane.",
             "Refresh": "Odśwież",
@@ -1035,6 +1096,12 @@ enum L {
             "After": "Po",
             "A short wait, so brushing past the top of the screen does not put them away.":
                 "Krátká pauza, aby zavadění o horní okraj obrazovky nic neuklidilo.",
+            "Reveal all icons when hovering over the clock":
+                "Zobrazit všechny ikony při najetí na hodiny",
+            "Moving the pointer away restores the previous groups. Off by default.":
+                "Po přesunutí ukazatele mimo hodiny se obnoví předchozí zobrazení. Ve výchozím nastavení vypnuto.",
+            "Icons could not be hidden in the current menu bar layout.":
+                "Při současném uspořádání řádku nabídek se nepodařilo ikony skrýt.",
             "Open at login": "Otevírat při přihlášení",
             "Divider": "Oddělovač",
             "Thickness": "Tloušťka",
@@ -1048,6 +1115,7 @@ enum L {
             "Triangle": "Trojúhelník",
             "Sidebar": "Postranní panel",
             "Language": "Jazyk",
+            "Input Source": "Vstupní zdroj",
             "Hidden, left of the divider": "Skryté, vlevo od oddělovače",
             "Keep a second divider, for icons you never want to see":
                 "Druhý oddělovač, pro ikony, které nikdy nechcete vidět",
@@ -1058,11 +1126,11 @@ enum L {
             "Open or close the always hidden zone": "Otevřít nebo zavřít vždy skrytou zónu",
             "Always hidden, left of the second divider":
                 "Vždy skryté, vlevo od druhého oddělovače",
-            "Nothing. Drag the second divider left of the icons you never want to see.":
-                "Nic. Přetáhněte druhý oddělovač nalevo od ikon, které nikdy nechcete vidět.",
+            "⌘-drag the double divider to the right of the icons you want to keep hidden.":
+                "Podržte ⌘ a přetáhněte dvojitý oddělovač vpravo od ikon, které mají zůstat skryté.",
             "Visible, right of the divider": "Viditelné, vpravo od oddělovače",
-            "Nothing. Drag the divider left of the icons you want out of the way.":
-                "Nic. Přetáhněte oddělovač vlevo od ikon, které chcete uklidit.",
+            "⌘-drag the single divider to the right of the icons you want to hide.":
+                "Podržte ⌘ a přetáhněte jednoduchý oddělovač vpravo od ikon, které chcete skrýt.",
             "⌘-drag the divider to change what is hidden.":
                 "Přetažením oddělovače s ⌘ změníte, co se skrývá.",
             "Refresh": "Obnovit",
@@ -1139,6 +1207,12 @@ enum L {
             "After": "Efter",
             "A short wait, so brushing past the top of the screen does not put them away.":
                 "En kort paus, så att en sväng förbi skärmens överkant inte lägger undan något.",
+            "Reveal all icons when hovering over the clock":
+                "Visa alla symboler när pekaren hålls över klockan",
+            "Moving the pointer away restores the previous groups. Off by default.":
+                "När du flyttar pekaren från klockan återställs den tidigare vyn. Av som standard.",
+            "Icons could not be hidden in the current menu bar layout.":
+                "Det gick inte att dölja symbolerna med menyradens nuvarande layout.",
             "Open at login": "Öppna vid inloggning",
             "Divider": "Avdelare",
             "Thickness": "Tjocklek",
@@ -1152,6 +1226,7 @@ enum L {
             "Triangle": "Triangel",
             "Sidebar": "Sidofält",
             "Language": "Språk",
+            "Input Source": "Inmatningskälla",
             "Hidden, left of the divider": "Dolda, till vänster om avdelaren",
             "Keep a second divider, for icons you never want to see":
                 "En andra avdelare, för ikoner du aldrig vill se",
@@ -1162,11 +1237,11 @@ enum L {
             "Open or close the always hidden zone": "Öppna eller stäng den alltid dolda zonen",
             "Always hidden, left of the second divider":
                 "Alltid dolda, till vänster om den andra avdelaren",
-            "Nothing. Drag the second divider left of the icons you never want to see.":
-                "Inget. Dra den andra avdelaren till vänster om ikonerna du aldrig vill se.",
+            "⌘-drag the double divider to the right of the icons you want to keep hidden.":
+                "Håll ned ⌘ och dra den dubbla avgränsaren till höger om symbolerna som alltid ska vara dolda.",
             "Visible, right of the divider": "Synliga, till höger om avdelaren",
-            "Nothing. Drag the divider left of the icons you want out of the way.":
-                "Inget. Dra avdelaren till vänster om symbolerna du vill få undan.",
+            "⌘-drag the single divider to the right of the icons you want to hide.":
+                "Håll ned ⌘ och dra den enkla avgränsaren till höger om symbolerna du vill dölja.",
             "⌘-drag the divider to change what is hidden.":
                 "Dra avdelaren med ⌘ för att ändra vad som döljs.",
             "Refresh": "Uppdatera",
@@ -1244,6 +1319,12 @@ enum L {
             "After": "Şu süreden sonra",
             "A short wait, so brushing past the top of the screen does not put them away.":
                 "Kısa bir bekleme, ekranın üstünden geçmek hiçbir şeyi kaldırmasın diye.",
+            "Reveal all icons when hovering over the clock":
+                "Saatin üzerine gelindiğinde tüm simgeleri göster",
+            "Moving the pointer away restores the previous groups. Off by default.":
+                "İmleci saatten uzaklaştırdığınızda önceki görünüm geri gelir. Saptanmış olarak kapalıdır.",
+            "Icons could not be hidden in the current menu bar layout.":
+                "Menü çubuğunun geçerli düzeninde simgeler gizlenemedi.",
             "Open at login": "Oturum açıldığında aç",
             "Divider": "Ayırıcı",
             "Thickness": "Kalınlık",
@@ -1257,6 +1338,7 @@ enum L {
             "Triangle": "Üçgen",
             "Sidebar": "Yan çubuk",
             "Language": "Dil",
+            "Input Source": "Giriş Kaynağı",
             "Hidden, left of the divider": "Gizli, ayırıcının solunda",
             "Keep a second divider, for icons you never want to see":
                 "İkinci bir ayırıcı, hiç görmek istemediğiniz simgeler için",
@@ -1267,11 +1349,11 @@ enum L {
             "Open or close the always hidden zone": "Her zaman gizli bölgeyi aç veya kapat",
             "Always hidden, left of the second divider":
                 "Her zaman gizli, ikinci ayırıcının solunda",
-            "Nothing. Drag the second divider left of the icons you never want to see.":
-                "Yok. İkinci ayırıcıyı hiç görmek istemediğiniz simgelerin soluna sürükleyin.",
+            "⌘-drag the double divider to the right of the icons you want to keep hidden.":
+                "⌘ tuşunu basılı tutup çift ayırıcıyı her zaman gizlemek istediğiniz simgelerin sağına sürükleyin.",
             "Visible, right of the divider": "Görünür, ayırıcının sağında",
-            "Nothing. Drag the divider left of the icons you want out of the way.":
-                "Boş. Ayırıcıyı, kaldırmak istediğiniz simgelerin soluna sürükleyin.",
+            "⌘-drag the single divider to the right of the icons you want to hide.":
+                "⌘ tuşunu basılı tutup tek ayırıcıyı gizlemek istediğiniz simgelerin sağına sürükleyin.",
             "⌘-drag the divider to change what is hidden.":
                 "Nelerin gizleneceğini değiştirmek için ayırıcıyı ⌘ ile sürükleyin.",
             "Refresh": "Yenile",
@@ -1348,6 +1430,12 @@ enum L {
             "After": "待機時間",
             "A short wait, so brushing past the top of the screen does not put them away.":
                 "画面の上端をかすめただけで隠れないよう、少し待ちます。",
+            "Reveal all icons when hovering over the clock":
+                "時計にポインタを合わせるとすべてのアイコンを表示",
+            "Moving the pointer away restores the previous groups. Off by default.":
+                "時計からポインタを離すと元の表示に戻ります。デフォルトはオフです。",
+            "Icons could not be hidden in the current menu bar layout.":
+                "現在のメニューバーの配置ではアイコンを隠せませんでした。",
             "Open at login": "ログイン時に開く",
             "Divider": "区切り",
             "Thickness": "太さ",
@@ -1361,6 +1449,7 @@ enum L {
             "Triangle": "三角形",
             "Sidebar": "サイドバー",
             "Language": "言語",
+            "Input Source": "入力ソース",
             "Hidden, left of the divider": "非表示: 区切りの左側",
             "Keep a second divider, for icons you never want to see": "2つ目の区切り。ずっと隠しておきたいアイコン用",
             "It costs one more slot in the menu bar. ⌘-drag it left of the first divider: whatever ends up behind it stays hidden even while the rest are revealed.":
@@ -1369,11 +1458,11 @@ enum L {
                 "ボタンを⌥クリックで開きます。下でショートカットを割り当てることもできます。",
             "Open or close the always hidden zone": "ずっと隠す領域を開く/閉じる",
             "Always hidden, left of the second divider": "ずっと非表示: 2つ目の区切りの左側",
-            "Nothing. Drag the second divider left of the icons you never want to see.":
-                "ありません。ずっと隠しておきたいアイコンの左へ2つ目の区切りをドラッグしてください。",
+            "⌘-drag the double divider to the right of the icons you want to keep hidden.":
+                "⌘キーを押しながら、常に隠すアイコンの右側に二重の区切り線をドラッグします。",
             "Visible, right of the divider": "表示中: 区切りの右側",
-            "Nothing. Drag the divider left of the icons you want out of the way.":
-                "なし。隠したいアイコンの左へ区切りをドラッグしてください。",
+            "⌘-drag the single divider to the right of the icons you want to hide.":
+                "⌘キーを押しながら、隠すアイコンの右側に一本の区切り線をドラッグします。",
             "⌘-drag the divider to change what is hidden.":
                 "⌘を押しながら区切りをドラッグすると、隠す範囲が変わります。",
             "Refresh": "更新",
@@ -1447,6 +1536,12 @@ enum L {
             "After": "지연 시간",
             "A short wait, so brushing past the top of the screen does not put them away.":
                 "화면 위쪽을 스쳐 지나갔다고 숨지 않도록 잠시 기다립니다.",
+            "Reveal all icons when hovering over the clock":
+                "시계에 포인터를 올리면 모든 아이콘 표시",
+            "Moving the pointer away restores the previous groups. Off by default.":
+                "시계에서 포인터를 옮기면 이전 보기로 돌아갑니다. 기본적으로 꺼져 있습니다.",
+            "Icons could not be hidden in the current menu bar layout.":
+                "현재 메뉴 막대 배치에서는 아이콘을 숨길 수 없습니다.",
             "Open at login": "로그인 시 열기",
             "Divider": "구분선",
             "Thickness": "굵기",
@@ -1460,6 +1555,7 @@ enum L {
             "Triangle": "삼각형",
             "Sidebar": "사이드바",
             "Language": "언어",
+            "Input Source": "입력 소스",
             "Hidden, left of the divider": "가려짐: 구분선 왼쪽",
             "Keep a second divider, for icons you never want to see": "두 번째 구분선. 계속 숨겨둘 아이콘용",
             "It costs one more slot in the menu bar. ⌘-drag it left of the first divider: whatever ends up behind it stays hidden even while the rest are revealed.":
@@ -1468,11 +1564,11 @@ enum L {
                 "버튼을 ⌥-클릭하면 열립니다. 아래에서 단축키를 지정할 수도 있습니다.",
             "Open or close the always hidden zone": "항상 가려두는 영역 열기 또는 닫기",
             "Always hidden, left of the second divider": "항상 가려짐: 두 번째 구분선 왼쪽",
-            "Nothing. Drag the second divider left of the icons you never want to see.":
-                "없음. 계속 숨겨둘 아이콘 왼쪽으로 두 번째 구분선을 끌어 놓으세요.",
+            "⌘-drag the double divider to the right of the icons you want to keep hidden.":
+                "⌘ 키를 누른 채 이중 구분선을 항상 숨길 아이콘의 오른쪽으로 드래그하세요.",
             "Visible, right of the divider": "표시됨: 구분선 오른쪽",
-            "Nothing. Drag the divider left of the icons you want out of the way.":
-                "없음. 치우고 싶은 아이콘의 왼쪽으로 구분선을 드래그하십시오.",
+            "⌘-drag the single divider to the right of the icons you want to hide.":
+                "⌘ 키를 누른 채 단일 구분선을 숨길 아이콘의 오른쪽으로 드래그하세요.",
             "⌘-drag the divider to change what is hidden.":
                 "⌘를 누른 채 구분선을 드래그하면 가려지는 항목이 바뀝니다.",
             "Refresh": "새로고침",
@@ -1546,6 +1642,12 @@ enum L {
             "After": "延迟",
             "A short wait, so brushing past the top of the screen does not put them away.":
                 "稍作等待，免得只是从屏幕顶部划过就把图标收起来。",
+            "Reveal all icons when hovering over the clock":
+                "指针悬停在时钟上时显示所有图标",
+            "Moving the pointer away restores the previous groups. Off by default.":
+                "将指针移出时钟后会恢复原来的显示状态。默认关闭。",
+            "Icons could not be hidden in the current menu bar layout.":
+                "在当前菜单栏布局下无法隐藏图标。",
             "Open at login": "登录时打开",
             "Divider": "分隔线",
             "Thickness": "粗细",
@@ -1559,6 +1661,7 @@ enum L {
             "Triangle": "三角形",
             "Sidebar": "边栏",
             "Language": "语言",
+            "Input Source": "输入法",
             "Hidden, left of the divider": "已隐藏: 分隔线左侧",
             "Keep a second divider, for icons you never want to see": "第二条分隔线，用于永远不想看到的图标",
             "It costs one more slot in the menu bar. ⌘-drag it left of the first divider: whatever ends up behind it stays hidden even while the rest are revealed.":
@@ -1567,11 +1670,11 @@ enum L {
                 "⌥-点按按钮即可打开，也可以在下面设置快捷键。",
             "Open or close the always hidden zone": "打开或关闭常隐区域",
             "Always hidden, left of the second divider": "常隐: 第二条分隔线左侧",
-            "Nothing. Drag the second divider left of the icons you never want to see.":
-                "没有。把第二条分隔线拖到你永远不想看到的图标左边。",
+            "⌘-drag the double divider to the right of the icons you want to keep hidden.":
+                "按住 ⌘ 键，将双分隔线拖到要始终隐藏的图标右侧。",
             "Visible, right of the divider": "显示中: 分隔线右侧",
-            "Nothing. Drag the divider left of the icons you want out of the way.":
-                "无。把分隔线拖到想收起的图标左侧。",
+            "⌘-drag the single divider to the right of the icons you want to hide.":
+                "按住 ⌘ 键，将单分隔线拖到要隐藏的图标右侧。",
             "⌘-drag the divider to change what is hidden.":
                 "按住 ⌘ 拖动分隔线，即可更改隐藏范围。",
             "Refresh": "刷新",

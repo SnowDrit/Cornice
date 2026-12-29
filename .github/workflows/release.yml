@@ -56,6 +56,9 @@ jobs:
           xcodebuild -version
           xcrun --sdk macosx --show-sdk-path
 
+      - name: Test menu bar layout
+        run: bash Tests/run.sh
+
       - name: Build
         run: |
           set -euo pipefail

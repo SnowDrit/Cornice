@@ -38,4 +38,21 @@ struct MenuBarItem: Equatable, Hashable, Identifiable, Sendable {
     var id: String { "\(ownerBundleID)-Item-\(index)" }
 
     var isOnScreen: Bool { frame != nil }
+
+    /// The system hosts several unrelated extras in the same process. Prefer
+    /// their own labels in Settings without changing the owner or item ID.
+    func displayLabel(inputSource: String) -> (name: String, detail: String?) {
+        let name = ownerBundleID == "com.apple.TextInputMenuAgent" ? inputSource : ownerName
+        guard let label = title?.trimmingCharacters(in: .whitespacesAndNewlines),
+              !label.isEmpty, label.localizedCaseInsensitiveCompare(name) != .orderedSame else {
+            return (name, nil)
+        }
+        switch ownerBundleID {
+        case "com.apple.MenuBarAgent", "com.apple.controlcenter",
+             "com.apple.Siri", "com.apple.campo", "com.apple.Spotlight":
+            return (label, nil)
+        default:
+            return (name, label)
+        }
+    }
 }

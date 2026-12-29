@@ -29,6 +29,7 @@ final class Preferences {
         defaults.register(defaults: [
             Key.autoCollapse: false,
             Key.autoCollapseDelay: 0.4,
+            Key.revealOnClockHover: false,
             // False, so a first launch changes nothing the user can see. See `startHidden`
             // below for why, and note that this only ever decides the very first launch:
             // afterwards `wasHiding` carries whatever state was last left.
@@ -53,6 +54,7 @@ final class Preferences {
     private enum Key {
         static let autoCollapse = "autoCollapse"
         static let autoCollapseDelay = "autoCollapseDelay"
+        static let revealOnClockHover = "revealOnClockHover"
         static let startHidden = "startHidden"
         static let wasHiding = "wasHiding"
         static let alwaysHiddenEnabled = "alwaysHiddenEnabled"
@@ -144,6 +146,13 @@ final class Preferences {
             return min(max(defaults.double(forKey: Key.autoCollapseDelay), 0.2), 3.0)
         }
         set { withMutation(keyPath: \.autoCollapseDelay) { defaults.set(newValue, forKey: Key.autoCollapseDelay) } }
+    }
+
+    /// Temporarily reveal both groups while hovering over the clock on macOS 27.
+    /// Off until enabled, so using the clock does not reveal hidden icons by default.
+    var revealOnClockHover: Bool {
+        get { access(keyPath: \.revealOnClockHover); return defaults.bool(forKey: Key.revealOnClockHover) }
+        set { withMutation(keyPath: \.revealOnClockHover) { defaults.set(newValue, forKey: Key.revealOnClockHover) } }
     }
 
     /// Come up hiding rather than showing everything.

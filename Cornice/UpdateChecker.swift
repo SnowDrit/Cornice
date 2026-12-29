@@ -41,6 +41,13 @@ enum UpdateChecker {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0"
     }
 
+    static var displayVersion: String {
+        guard let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String else {
+            return currentVersion
+        }
+        return "\(currentVersion) (\(build))"
+    }
+
     static func check() async -> Result {
         do {
             var request = URLRequest(url: endpoint)

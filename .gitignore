@@ -31,6 +31,7 @@ AGENTS.md
 CLAUDE.md
 ARCHITECTURE.md
 CORNICE_HANDOFF*.md
+HANDOFF_CORNICE*.md
 SESSION_NOTES*.md
 .agents/
 .claude/
@@ -41,6 +42,7 @@ graphify-out/
 /experiments/
 /scripts/check-*.sh
 /scripts/INSTALL_NOTES.txt
+__pycache__/
 *.log
 
 # Local environment and signing material
